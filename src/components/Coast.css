@@ -1,0 +1,254 @@
+.coast {
+  padding-top: clamp(56px, 7vw, 100px);
+}
+
+.coast__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+/* ---------- Map ---------- */
+
+.coast__map {
+  position: relative;
+  width: min(100%, 440px);
+  justify-self: center;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.coast__map svg {
+  width: 100%;
+  height: auto;
+}
+
+.coast__land-label {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  fill: var(--sea);
+  opacity: 0.35;
+}
+
+.coast__sea-label {
+  font-family: var(--hand);
+  font-size: 22px;
+  fill: var(--sea-3);
+  transform: rotate(-80deg);
+  transform-origin: 30px 250px;
+}
+
+.coast__pins {
+  position: absolute;
+  inset: 0;
+}
+
+.coast__pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-11px, -11px);
+}
+
+.coast__pin--left {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 11px), -11px);
+}
+
+.coast__dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--sea);
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.coast__pin:hover .coast__dot {
+  transform: scale(1.15);
+}
+
+.coast__pin[aria-selected='true'] .coast__dot {
+  background: var(--chilli);
+  border-color: var(--paper);
+  box-shadow: 0 0 0 3px var(--chilli);
+}
+
+.coast__pin[aria-selected='true'] .coast__dot::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid var(--chilli);
+  animation: ripple 1.8s var(--ease) infinite;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.coast__pin-label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.coast__pin[aria-selected='true'] .coast__pin-label {
+  background: var(--sea);
+  color: var(--sand);
+}
+
+/* ---------- Story panel ---------- */
+
+.coast__story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.coast__photo {
+  min-height: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.coast__body {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.coast__index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chilli);
+}
+
+.coast__body .h3 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+
+.coast__text {
+  color: var(--ink-soft);
+}
+
+.coast__facts {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--line-strong);
+}
+
+.coast__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.coast__facts dd {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* ---------- Kitchen collage ---------- */
+
+.kitchen {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  grid-template-rows: auto auto;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(72px, 9vw, 140px);
+  align-items: end;
+}
+
+.kitchen__photo {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.kitchen__photo .media {
+  height: 100%;
+}
+
+.kitchen__photo--a {
+  aspect-ratio: 3 / 2;
+}
+
+.kitchen__photo--b {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px var(--r-lg) var(--r-lg);
+}
+
+.kitchen__copy {
+  display: grid;
+  gap: 14px;
+  align-self: center;
+}
+
+.kitchen__quote {
+  font-size: clamp(1.875rem, 2.6vw, 2.5rem);
+  color: var(--sea);
+}
+
+.kitchen__by {
+  font-weight: 700;
+  color: var(--chilli);
+}
+
+.kitchen__text {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1100px) {
+  .coast__story {
+    grid-template-columns: 1fr;
+  }
+
+  .coast__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 960px) {
+  .coast__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kitchen__copy {
+    grid-column: 1 / -1;
+  }
+}

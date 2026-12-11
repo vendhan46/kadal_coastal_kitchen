@@ -1,0 +1,41 @@
+.marquee {
+  overflow: hidden;
+  padding-block: 18px;
+  transform: rotate(-1.2deg);
+  margin-inline: -2vw;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 2;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.marquee__item svg {
+  color: var(--turmeric);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,152 @@
+.seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.seats__item {
+  display: grid;
+  gap: 4px;
+  padding: 22px 24px;
+  border-radius: var(--r-md);
+  background: var(--sand);
+}
+
+.seats__num {
+  font-family: var(--hand);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--chilli);
+}
+
+.seats__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.seats__item p {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.events__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg);
+  background: var(--sand);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.event:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: var(--shadow-md);
+}
+
+.event__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.event:hover .event__photo img {
+  transform: scale(1.05);
+}
+
+.event__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 24px;
+}
+
+.event__when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--chilli);
+}
+
+.event__text {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.event__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--line-strong);
+}
+
+.event__price {
+  font-family: var(--display);
+  font-weight: 750;
+  font-size: 1.375rem;
+}
+
+.event__price small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.event__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--sea);
+  color: var(--sand);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 0.25s var(--ease);
+}
+
+.event__cta:hover {
+  background: var(--chilli);
+}
+
+@media (max-width: 960px) {
+  .events__grid,
+  .seats {
+    grid-template-columns: 1fr;
+  }
+
+  .event {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+  }
+
+  .event__photo {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .event {
+    display: flex;
+  }
+
+  .event__photo {
+    aspect-ratio: 16 / 10;
+  }
+}

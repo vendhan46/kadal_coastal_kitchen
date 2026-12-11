@@ -1,0 +1,50 @@
+.mbar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .mbar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--sea);
+    box-shadow: 0 12px 30px rgba(14, 47, 61, 0.35);
+  }
+
+  .mbar__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--sand);
+  }
+
+  .mbar__btn--main {
+    background: var(--chilli);
+    color: var(--paper);
+  }
+
+  .mbar__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--turmeric);
+    font-size: 0.75rem;
+    color: var(--sea);
+  }
+}

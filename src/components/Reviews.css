@@ -1,0 +1,141 @@
+.reviews {
+  position: relative;
+  padding-block: clamp(72px, 8vw, 120px);
+  background: var(--turmeric);
+  color: var(--sea);
+  overflow: hidden;
+}
+
+/* Big decorative quote mark */
+.reviews::before {
+  content: '“';
+  position: absolute;
+  top: -0.25em;
+  right: 4vw;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(16rem, 30vw, 28rem);
+  line-height: 1;
+  color: rgba(14, 47, 61, 0.08);
+  pointer-events: none;
+}
+
+.reviews ::selection {
+  background: var(--sea);
+  color: var(--turmeric);
+}
+
+.reviews :focus-visible {
+  outline-color: var(--sea);
+}
+
+.reviews__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(200px, 0.35fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+}
+
+.reviews__title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.reviews__big {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(5rem, 10vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-top: 12px;
+}
+
+.reviews__stars {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--chilli);
+}
+
+.reviews__count {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.reviews__stage {
+  display: grid;
+  gap: 32px;
+}
+
+.reviews__quote {
+  min-height: 15rem;
+  display: grid;
+  align-content: center;
+  gap: 24px;
+}
+
+.reviews__quote blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.reviews__quote figcaption {
+  font-size: 0.9375rem;
+}
+
+.reviews__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reviews__controls > button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sea);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.reviews__controls > button:hover {
+  background: var(--sea);
+  color: var(--turmeric);
+}
+
+.reviews__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.reviews__dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(14, 47, 61, 0.25);
+  transition: width 0.35s var(--ease), background-color 0.35s var(--ease);
+}
+
+.reviews__dots button.is-active {
+  width: 32px;
+  background: var(--sea);
+}
+
+@media (max-width: 860px) {
+  .reviews__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews__quote {
+    min-height: 18rem;
+  }
+}

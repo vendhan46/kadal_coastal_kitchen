@@ -1,0 +1,193 @@
+.visit {
+  position: relative;
+}
+
+.visit__wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-99%);
+}
+
+.visit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 96px);
+  align-items: center;
+}
+
+.visit__copy {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+
+.visit__status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: var(--r-md);
+  background: var(--sea-2);
+}
+
+.visit__status i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--chilli);
+}
+
+.visit__status.is-open i {
+  background: #6fcf7f;
+}
+
+.visit__status div {
+  display: grid;
+}
+
+.visit__status b {
+  font-family: var(--display);
+  font-size: 1.125rem;
+}
+
+.visit__status span {
+  font-size: 0.875rem;
+  color: var(--muted-on-sea);
+}
+
+.visit__contact {
+  display: grid;
+  gap: 14px;
+}
+
+.visit__contact li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.visit__contact svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--turmeric);
+}
+
+.visit__contact a:hover {
+  color: var(--turmeric);
+}
+
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Hours card ---------- */
+
+.hours-card {
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  transform: rotate(1deg);
+}
+
+.hours-card :focus-visible {
+  outline-color: var(--chilli);
+}
+
+.hours-card__photo {
+  aspect-ratio: 16 / 7;
+}
+
+.hours-card__body {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.hours-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: var(--display);
+  font-weight: 750;
+  font-size: 1.375rem;
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.hours th,
+.hours td {
+  padding: 10px 8px;
+  border-bottom: 1.5px dashed var(--line);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours th {
+  font-weight: 650;
+}
+
+.hours td {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 481px) {
+  .hours td {
+    white-space: nowrap;
+  }
+}
+
+.hours td.hours__closed {
+  white-space: normal;
+}
+
+.hours tr.is-today {
+  background: rgba(240, 180, 60, 0.22);
+}
+
+.hours tr.is-today td {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hours__today {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--chilli);
+  color: var(--paper);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+.hours__closed {
+  font-style: italic;
+}
+
+@media (max-width: 960px) {
+  .visit__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hours-card {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hours th,
+  .hours td {
+    padding-inline: 4px;
+    font-size: 0.8125rem;
+  }
+}

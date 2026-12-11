@@ -1,0 +1,600 @@
+/* ------------------------------------------------------------------
+   KADAL Coastal Kitchen — design tokens & base styles
+   Sunlit coastal poster: sand paper, deep sea ink, chilli red and turmeric.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Colour */
+  --sand: #f3ebdd;
+  --paper: #fbf7ef;
+  --shell: #e8dcc6;
+  --sea: #0e2f3d;
+  --sea-2: #15465a;
+  --sea-3: #1f5b72;
+  --foam: #d5e7e3;
+  --ink: #10222b;
+  --ink-soft: #4b5d63;
+  --muted-on-sea: #a9c0c4;
+  --chilli: #d4432a;
+  --chilli-deep: #b23520;
+  --turmeric: #f0b43c;
+  --leaf: #3f7a4a;
+  --line: rgba(16, 34, 43, 0.14);
+  --line-strong: rgba(16, 34, 43, 0.28);
+  --line-sea: rgba(243, 235, 221, 0.16);
+  --error: #c2321b;
+
+  /* Type */
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+
+  /* Shape & rhythm */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --shadow-sm: 0 1px 2px rgba(14, 47, 61, 0.06), 0 4px 14px rgba(14, 47, 61, 0.06);
+  --shadow-md: 0 2px 6px rgba(14, 47, 61, 0.08), 0 18px 40px rgba(14, 47, 61, 0.12);
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --section: clamp(88px, 10vw, 150px);
+  --nav-h: 76px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) - 1px);
+  -webkit-text-size-adjust: 100%;
+  background: var(--sand);
+  /* clip (not hidden) so the tilted marquee can't cause sideways scroll without breaking sticky panels */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--chilli);
+  outline-offset: 3px;
+}
+
+.on-sea :focus-visible {
+  outline-color: var(--turmeric);
+}
+
+::selection {
+  background: var(--turmeric);
+  color: var(--sea);
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section);
+}
+
+.on-sea {
+  background: var(--sea);
+  color: var(--sand);
+}
+
+.on-paper {
+  background: var(--paper);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--sea);
+  color: var(--sand);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Wavy edge between sections: an SVG wave in the colour of the section it leads into. */
+.wave {
+  display: block;
+  width: 100%;
+  height: clamp(28px, 4vw, 56px);
+  margin-bottom: -1px;
+}
+
+.wave--flip {
+  transform: scaleY(-1);
+  margin-bottom: 0;
+  margin-top: -1px;
+}
+
+/* ---------- Typography ---------- */
+
+.display,
+.h2,
+.h3 {
+  font-family: var(--display);
+  font-weight: 750;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(3.25rem, 8.6vw, 8.5rem);
+  line-height: 0.9;
+}
+
+.h2 {
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
+  line-height: 0.95;
+}
+
+.h3 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.display em,
+.h2 em {
+  font-style: normal;
+  color: var(--chilli);
+}
+
+.on-sea .display em,
+.on-sea .h2 em {
+  color: var(--turmeric);
+}
+
+.hand {
+  font-family: var(--hand);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chilli);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8'%3E%3Cpath d='M1 5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3' fill='none' stroke='%23d4432a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+.on-sea .eyebrow {
+  color: var(--turmeric);
+}
+
+.on-sea .eyebrow::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8'%3E%3Cpath d='M1 5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3' fill='none' stroke='%23f0b43c' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.on-sea .lead {
+  color: var(--muted-on-sea);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: 24px 64px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.section-head .eyebrow {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease),
+    transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.btn svg {
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px) rotate(-6deg);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--chilli {
+  background: var(--chilli);
+  color: var(--paper);
+  box-shadow: 0 6px 0 -1px var(--chilli-deep);
+}
+
+.btn--chilli:hover {
+  background: var(--chilli-deep);
+}
+
+.btn--sea {
+  background: var(--sea);
+  color: var(--sand);
+}
+
+.btn--sea:hover {
+  background: var(--sea-2);
+}
+
+.btn--turmeric {
+  background: var(--turmeric);
+  color: var(--sea);
+}
+
+.btn--turmeric:hover {
+  background: #f5c461;
+}
+
+.btn--outline {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  border-color: var(--ink);
+  background: rgba(16, 34, 43, 0.04);
+}
+
+.on-sea .btn--outline {
+  border-color: var(--line-sea);
+  color: var(--sand);
+}
+
+.on-sea .btn--outline:hover {
+  border-color: var(--sand);
+  background: rgba(243, 235, 221, 0.06);
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-selected='true'],
+.chip[aria-checked='true'] {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: var(--sand);
+}
+
+.on-sea .chip {
+  border-color: var(--line-sea);
+}
+
+.on-sea .chip:hover {
+  border-color: var(--sand);
+}
+
+.on-sea .chip[aria-pressed='true'],
+.on-sea .chip[aria-selected='true'],
+.on-sea .chip[aria-checked='true'] {
+  background: var(--turmeric);
+  border-color: var(--turmeric);
+  color: var(--sea);
+}
+
+/* Veg / non-veg marks, the square-and-dot convention used on Indian menus */
+.diet {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.diet::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.diet--veg {
+  color: var(--leaf);
+}
+
+.diet--sea {
+  color: var(--chilli);
+}
+
+/* ---------- Media ---------- */
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--shell);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease), transform 1.2s var(--ease);
+}
+
+.media img.is-loaded {
+  opacity: 1;
+}
+
+/* ---------- Form fields ---------- */
+
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label,
+.field legend {
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 1rem;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  appearance: none;
+}
+
+.field textarea {
+  min-height: 88px;
+  padding: 12px 16px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8a989c;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--line-strong);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--sea-3);
+  box-shadow: 0 0 0 4px rgba(31, 91, 114, 0.14);
+}
+
+.field[data-invalid='true'] input,
+.field[data-invalid='true'] textarea {
+  border-color: var(--error);
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* ---------- Masked line reveal ---------- */
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line-mask__inner {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Spice meter ---------- */
+
+.spice {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.spice svg {
+  fill: var(--line-strong);
+}
+
+.spice svg.is-on {
+  fill: var(--chilli);
+}
+
+.on-sea .spice svg {
+  fill: var(--line-sea);
+}
+
+.on-sea .spice svg.is-on {
+  fill: var(--turmeric);
+}
